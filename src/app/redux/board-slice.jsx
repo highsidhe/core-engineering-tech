@@ -2,14 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export const BoardSlice = createSlice({
     name: "board",
-    initialState: {
-        opponents: 0,
-        startFirst: false,
-        boardConfig: {}
-    },
+    initialState: {},
     reducers: {
         setBoardLayout: (state, action) => {
-            state = action.payload
+            return action.payload
         }
     }
 })

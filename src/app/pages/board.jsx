@@ -1,102 +1,46 @@
+import React, { useEffect } from "react";
+import store from "../redux/store";
+import { useSelector, useDispatch } from "react-redux";
+import './board.css'
+import { shuffleTiles, DEFAULT_TILES } from '../models/tiles'
+import { distributeTiles } from "../redux/player-slice";
+
+
 function Board() {
+    const dispatch = useDispatch();
+
+  // set up the tiles
+  const tiles = shuffleTiles(DEFAULT_TILES);
+
+  // deal tiles to players
+  dispatch(distributeTiles(tiles));
+  
+
+  // set up the board
+  const boardLayout = useSelector((state) => state.board)
+
+  const { DL, DW, TL, TW } = boardLayout.boardConfig.squares;
+
+  const rows = []
+  const grid = []
+
+  for (let colIndex = 1; colIndex <= boardLayout.boardConfig.width; colIndex++) {
+    for (let rowIndex = 1; rowIndex <= boardLayout.boardConfig.height; rowIndex++) {
+      // check for double/triple letters and words for the item
+      let itemClass="standard"
+
+      if (DL.includes(`${colIndex}-${rowIndex}`)) itemClass = 'DL';
+      else if (DW.includes(`${colIndex}-${rowIndex}`)) itemClass = 'DW';
+      else if (TL.includes(`${colIndex}-${rowIndex}`)) itemClass = 'TL';
+      else if (TW.includes(`${colIndex}-${rowIndex}`)) itemClass = 'TW';
+      
+      grid.push(<div className={itemClass}>{colIndex}-{rowIndex}</div>)
+    }    
+  }
+  
     return (
         <div className="grid grid-cols-15 add">
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>
-
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>
-
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>
-
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>
-
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>
-
-          <div>1</div>
-          <div>2</div>
-          <div>3</div>
-          <div>4</div>
-          <div>5</div>
-          <div>6</div>
-          <div>7</div>
-          <div>8</div>
-          <div>9</div>
-          <div>10</div>
-          <div>11</div>
-          <div>12</div>
-          <div>13</div>
-          <div>14</div>
-          <div>15</div>                                                  
-
+          {grid}
         </div>
     )
 }

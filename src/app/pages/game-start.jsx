@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { setBoardLayout } from "../redux/board-slice";
+import { setPlayers } from "../redux/player-slice";
 
 function GameStart() {
     const navigate = useNavigate();
@@ -21,6 +22,7 @@ function GameStart() {
 								boardConfig: data
 							}
 							dispatch(setBoardLayout(boardConfig))
+              dispatch(setPlayers({ numOpponents, startFirst }))
 						})
             .catch(err => console.log(err));
         }, [boardLayoutType])
